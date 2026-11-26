@@ -619,7 +619,6 @@ function App() {
           ) : section === 'Home' ? (
             <HomePage
               data={data}
-              onAdd={() => { setModal('add'); setEditingSongId(null); setDraftSong(null); setFormError('') }}
               onPlay={playSong}
               onNavigate={openSection}
               onPlaylist={openPlaylist}

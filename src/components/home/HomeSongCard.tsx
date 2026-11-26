@@ -4,11 +4,9 @@ import type { Song } from '../../types'
 
 export default function HomeSongCard({
   song,
-  layout = 'tile',
   onPlay,
 }: {
   song: Song
-  layout?: 'tile' | 'row'
   onPlay: (song: Song) => void
 }) {
   const [artworkUnavailable, setArtworkUnavailable] = useState(false)
@@ -18,7 +16,7 @@ export default function HomeSongCard({
   return (
     <button
       type="button"
-      className={`home-song-card home-song-card--${layout}`}
+      className="home-song-card"
       aria-label={accessibleName}
       onClick={() => onPlay(song)}
     >
