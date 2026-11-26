@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
-  Check, ChevronRight, CircleHelp, Disc3, Heart, Home, ListMusic, LoaderCircle, Menu, Music2,
+  Check, ChevronRight, CircleHelp, LoaderCircle, Menu, Music2,
   Plus, Search, Settings, Sparkles, X,
 } from 'lucide-react'
 import { isValidArtworkUrl, parseLibraryBackup, saveLibrary } from './services/storage'
@@ -17,6 +17,7 @@ import { fetchYouTubeMetadata } from './services/youtubeMetadata'
 import { applyTheme, getThemePreference, saveThemePreference, type ThemePreference } from './services/theme'
 import type { YouTubePlayer } from './components/YouTubeFrame'
 import PersistentPlayer, { type PlayerDisplayState } from './components/PersistentPlayer'
+import AppNavigation from './components/AppNavigation'
 import EmptyState from './components/EmptyState'
 import SongList from './components/SongList'
 import PlaylistGrid from './components/PlaylistGrid'
@@ -27,14 +28,6 @@ import HomePage from './pages/HomePage'
 import SettingsPage from './pages/SettingsPage'
 import type { MeloData, Section, Song, YouTubeSearchResult } from './types'
 import './App.css'
-
-const sections: { name: Section; icon: typeof Home }[] = [
-  { name: 'Home', icon: Home },
-  { name: 'Search', icon: Search },
-  { name: 'My Playlists', icon: ListMusic },
-  { name: 'Favorites', icon: Heart },
-  { name: 'Listen Later', icon: Disc3 },
-]
 
 function App() {
   const { data, setData, canSave, warning, allowSaving } = useLibrary()
@@ -546,6 +539,12 @@ function App() {
     setSidebarOpen(false)
   }
 
+  const openPlaylist = (playlistId: string) => {
+    setSection('My Playlists')
+    setActivePlaylist(playlistId)
+    setSidebarOpen(false)
+  }
+
   const togglePlayback = () => {
     if (!currentSong) return
     if (playerDisplayState === 'floating-audio' || playerDisplayState === 'edge-hidden') {
@@ -577,45 +576,31 @@ function App() {
   const viewTitle = currentPlaylist ? currentPlaylist.name : section
   const subtitle = section === 'Home' ? 'Your music, exactly how you like it.' :
     section === 'Search' ? 'Find music on YouTube or in your library.' :
+      section === 'Your Library' ? 'All your saved songs, in one place.' :
       currentPlaylist ? `${currentPlaylist.songIds.length} ${currentPlaylist.songIds.length === 1 ? 'song' : 'songs'}` : 'Your personal collection, all in one place.'
 
   return (
     <div className="app-shell">
-      <aside className={`sidebar ${sidebarOpen ? 'sidebar-open' : ''}`}>
-        <button className="brand" onClick={() => openSection('Home')} aria-label="MELO home">
-          <span className="brand-mark"><Music2 size={20} fill="currentColor" /></span><span>melo<span className="brand-dot">.</span></span>
-        </button>
-        <div className="nav-label">YOUR SPACE</div>
-        <nav className="primary-nav">
-          {sections.map(({ name, icon: Icon }) => (
-            <button key={name} className={`nav-item ${section === name && !currentPlaylist ? 'active' : ''}`} onClick={() => openSection(name)}>
-              <Icon size={18} strokeWidth={1.9} /><span>{name}</span>
-              {name === 'Favorites' && data.favorites.length > 0 && <span className="nav-count">{data.favorites.length}</span>}
-            </button>
-          ))}
-        </nav>
-        <div className="playlist-heading"><span className="nav-label">YOUR PLAYLISTS</span><button aria-label="Create playlist" onClick={() => { setFormError(''); setModal('playlist') }}><Plus size={17} /></button></div>
-        <nav className="playlist-nav">
-          {data.playlists.map((playlist) => (
-            <button key={playlist.id} className={`nav-item playlist-link ${activePlaylist === playlist.id ? 'active' : ''}`} onClick={() => { setSection('My Playlists'); setActivePlaylist(playlist.id); setSidebarOpen(false) }}>
-              <ListMusic size={17} strokeWidth={1.8} aria-hidden="true" /><span>{playlist.name}</span>
-            </button>
-          ))}
-        </nav>
-        <div className="sidebar-bottom">
-          <div className="sidebar-note"><Sparkles size={16} /><span>Your library stays yours.<br /><b>Saved privately on this device.</b></span></div>
-          <button className={`nav-item ${section === 'Settings' ? 'active' : ''}`} onClick={() => openSection('Settings')}><Settings size={18} /><span>Settings</span></button>
-        </div>
-      </aside>
+      <AppNavigation
+        section={section}
+        activePlaylistId={activePlaylist}
+        playlists={data.playlists}
+        favoritesCount={data.favorites.length}
+        listenLaterCount={data.listenLater.length}
+        sidebarOpen={sidebarOpen}
+        onNavigate={openSection}
+        onOpenPlaylist={openPlaylist}
+        onCreatePlaylist={() => { setSidebarOpen(false); setFormError(''); setModal('playlist') }}
+      />
 
       <main className="main-area">
         <header className="topbar">
-          <button className="mobile-menu icon-button" aria-label="Open menu" onClick={() => setSidebarOpen(!sidebarOpen)}><Menu size={20} /></button>
+          <button className="mobile-menu icon-button" aria-label={sidebarOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={sidebarOpen} aria-controls="main-navigation" onClick={() => setSidebarOpen(!sidebarOpen)}><Menu size={20} /></button>
           <div className="breadcrumbs"><span>MELO</span><ChevronRight size={14} /><b>{viewTitle}</b></div>
           <div className="topbar-actions">
             {!isOnline && <span className="offline-indicator">Offline</span>}
             <button className="install-hint" onClick={() => setToast('In Brave on Android: open the ⋮ menu, then tap Install app or Add to Home screen.')}> <CircleHelp size={15} /> Install help</button>
-            <button className="avatar" onClick={() => openSection('Settings')} aria-label="Open settings">M</button>
+            <button className="avatar" onClick={() => openSection('Settings')} aria-label="Open settings" title="Settings"><Settings size={17} aria-hidden="true" /></button>
           </div>
         </header>
 
@@ -632,7 +617,14 @@ function App() {
               {!query && <div className="search-tip"><Sparkles size={18} /><span>Search across songs, artists, and playlists you’ve saved.</span></div>}
             </section>
           ) : section === 'Home' ? (
-            <HomePage data={data} onAdd={() => { setModal('add'); setEditingSongId(null); setDraftSong(null); setFormError('') }} onPlay={playSong} onNavigate={openSection} onPlaylist={(id) => { setSection('My Playlists'); setActivePlaylist(id) }} onToggle={toggleCollection} playlistMenu={playlistMenu} setPlaylistMenu={setPlaylistMenu} onPlaylistToggle={togglePlaylistSong} onEditSong={editSong} onDeleteSong={deleteSong} />
+            <HomePage
+              data={data}
+              onAdd={() => { setModal('add'); setEditingSongId(null); setDraftSong(null); setFormError('') }}
+              onPlay={playSong}
+              onNavigate={openSection}
+              onPlaylist={openPlaylist}
+              onCreatePlaylist={() => { setModal('playlist'); setFormError('') }}
+            />
           ) : (
             <section className="library-page">
               <div className="page-heading-row">

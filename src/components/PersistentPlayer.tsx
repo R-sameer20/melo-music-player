@@ -34,7 +34,7 @@ function viewport() {
 }
 
 function bottomInset(width: number) {
-  return width <= 600 ? 88 : POSITION_GAP
+  return width <= 767 ? 88 : POSITION_GAP
 }
 
 function estimatedHeight(width: number) {

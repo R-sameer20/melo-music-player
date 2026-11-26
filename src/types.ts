@@ -39,7 +39,7 @@ export type MeloData = {
   settings: { wakeLock: boolean }
 }
 
-export type Section = 'Home' | 'Search' | 'My Playlists' | 'Favorites' | 'Listen Later' | 'Settings'
+export type Section = 'Home' | 'Search' | 'Your Library' | 'My Playlists' | 'Favorites' | 'Listen Later' | 'Settings'
 
 export const DEFAULT_PLAYLISTS: Playlist[] = [
   { id: 'gym', name: 'Gym', emoji: '🏋️', color: '#b7f36b', songIds: [], system: true },

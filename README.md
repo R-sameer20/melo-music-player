@@ -82,7 +82,7 @@ public/
   manifest.webmanifest    PWA metadata
   service-worker.js       App-shell and static asset cache
 src/
-  components/             Player, song list, playlist cards, empty states
+  components/             App navigation, player, song list, playlist cards, empty states
   context/                Shared persisted library state
   hooks/                  Media Session and Wake Lock integrations
   pages/                  Home and Settings screens
@@ -96,7 +96,7 @@ src/
     pwa.ts                Service-worker registration
   utils/
     id.ts                 Stable unique IDs
-  App.tsx                 Navigation, library flows, and playback state
+  App.tsx                 Section navigation, library flows, and playback state
   App.css                 Responsive application styles
   index.css               Global styles and Tailwind entry
   main.tsx                React bootstrap, error boundary, service-worker setup
@@ -109,6 +109,8 @@ index.html                Mobile/PWA metadata
 vite.config.ts            Vite, React, Tailwind, local API middleware, and deploy base path
 ```
 
+`src/components/AppNavigation.tsx` provides the responsive desktop sidebar and mobile bottom navigation. See [`docs/STAGE_7_STAGE_2_REPORT.md`](docs/STAGE_7_STAGE_2_REPORT.md) for its implementation and verification details.
+
 ## YouTube and browser limitations
 
 - Playback uses only YouTube's official embedded player. Videos can be unavailable, blocked from embedding, or interrupted by ads. MELO does not remove or bypass ads.
@@ -120,4 +122,4 @@ vite.config.ts            Vite, React, Tailwind, local API middleware, and deplo
 
 ## Verification
 
-`npm test` runs the Vitest suite. `npm run build` runs TypeScript project checks and a production build; `npm run lint` runs Oxlint. See [`docs/STAGE_2_TEST_REPORT.md`](docs/STAGE_2_TEST_REPORT.md) for automated reliability coverage, [`docs/STAGE_3_TEST_REPORT.md`](docs/STAGE_3_TEST_REPORT.md) for prior browser results, [`docs/STAGE_4_IMPLEMENTATION_REPORT.md`](docs/STAGE_4_IMPLEMENTATION_REPORT.md) for Stage 4 details, and [`docs/STAGE_5_IMPLEMENTATION_REPORT.md`](docs/STAGE_5_IMPLEMENTATION_REPORT.md) for this stage's changes and actual verification. Real video playback, Android PWA installation, and background playback must be checked in the target browser/device; this implementation report does not claim those tests.
+`npm test` runs the Vitest suite. `npm run build` runs TypeScript project checks and a production build; `npm run lint` runs Oxlint. See [`docs/STAGE_2_TEST_REPORT.md`](docs/STAGE_2_TEST_REPORT.md) for automated reliability coverage, [`docs/STAGE_3_TEST_REPORT.md`](docs/STAGE_3_TEST_REPORT.md) for prior browser results, [`docs/STAGE_4_IMPLEMENTATION_REPORT.md`](docs/STAGE_4_IMPLEMENTATION_REPORT.md) for Stage 4 details, [`docs/STAGE_5_IMPLEMENTATION_REPORT.md`](docs/STAGE_5_IMPLEMENTATION_REPORT.md) for Stage 5, [`docs/STAGE_7_STAGE_1_REPORT.md`](docs/STAGE_7_STAGE_1_REPORT.md) for the design-system changes, and [`docs/STAGE_7_STAGE_2_REPORT.md`](docs/STAGE_7_STAGE_2_REPORT.md) for the responsive navigation shell. Real video playback, Android PWA installation, and background playback must be checked in the target browser/device; these implementation reports do not claim those tests.
