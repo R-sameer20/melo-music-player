@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--text-primary);
+  background: var(--app-background);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  --app-background: #ffffff;
+  --surface-secondary: #fafafc;
+  --surface-card: #ffffff;
+  --surface-muted: #f5f5f8;
+  --surface-hover: #f1f1f5;
+  --border-subtle: #ececf1;
+  --text-primary: #24242b;
+  --text-secondary: #737380;
+  --text-muted: #92929c;
+  --accent: #78668f;
+  --accent-soft: #f3eeff;
+  --primary-action: #292932;
+  --on-primary-action: #ffffff;
+  --danger: #b74757;
+  --success: #5f765f;
+  --shadow-soft: 0 12px 35px rgb(22 22 32 / 8%);
+  --wash-pink: rgb(252 238 243 / 48%);
+  --wash-blue: rgb(237 244 255 / 54%);
+  --wash-orange: rgb(255 243 232 / 42%);
+  --wash-lavender: rgb(243 238 255 / 43%);
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  --app-background: #101116;
+  --surface-secondary: #171820;
+  --surface-card: #1c1e28;
+  --surface-muted: #22242f;
+  --surface-hover: #292b36;
+  --border-subtle: #2a2c36;
+  --text-primary: #f3f3f6;
+  --text-secondary: #a0a2ae;
+  --text-muted: #7d808d;
+  --accent: #b9a8d7;
+  --accent-soft: #2b2638;
+  --primary-action: #f3f3f6;
+  --on-primary-action: #171820;
+  --danger: #f0909c;
+  --success: #a7bba5;
+  --shadow-soft: 0 16px 42px rgb(0 0 0 / 28%);
+  --wash-pink: rgb(100 50 68 / 18%);
+  --wash-blue: rgb(44 62 100 / 20%);
+  --wash-orange: rgb(104 69 44 / 15%);
+  --wash-lavender: rgb(73 56 105 / 18%);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { min-width: 320px; background: var(--app-background); }
+body { position: relative; margin: 0; min-width: 0; min-height: 100vh; color: var(--text-primary); background: var(--app-background); }
+body::before {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  background:
+    radial-gradient(ellipse at 86% 9%, var(--wash-blue), transparent 30rem),
+    radial-gradient(ellipse at 8% 42%, var(--wash-pink), transparent 28rem),
+    radial-gradient(ellipse at 80% 82%, var(--wash-lavender), transparent 32rem),
+    radial-gradient(ellipse at 28% 100%, var(--wash-orange), transparent 27rem);
+  filter: blur(28px);
+}
+#root { position: relative; z-index: 1; min-height: 100vh; }
+button, input { font: inherit; }
+button { color: inherit; }
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+::selection { color: var(--on-primary-action); background: var(--accent); }
